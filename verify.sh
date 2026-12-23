@@ -2,6 +2,7 @@
 # Passes only when every bug leg fails with exactly its expected errors and the control leg builds.
 # Extra arguments go to "dotnet build", for example -p:MarkupVersion=<version>.
 set -u
+export DOTNET_CLI_UI_LANGUAGE=en
 cd "$(dirname "$0")" || exit 1
 
 result=0

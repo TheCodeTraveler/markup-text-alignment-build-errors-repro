@@ -23,11 +23,11 @@ Needs the .NET SDK in `global.json` and bash. No MAUI workload: each leg is a pl
 | `NestedInGeneric` | nested in a generic class | CS0234 | No (CS0305) |
 | `AlignmentGettersOnly` | one control with read-only alignment properties, one that implements them explicitly | CS0200, CS1061 | No (CS0200, CS1061) |
 
-The "fixed" column comes from running the same legs on a local package built from the PR at commit `b5a4d0c`. `main` at `52bdd84` gives the same errors as 9.0.0.
+The "fixed" column comes from running the same legs on a local package built from the PR at commit `b5a4d0c` (after its rebase onto `main`, `8fc9bc6` has the same files). `main` at `52bdd84` gives the same errors as 9.0.0.
 
 ## Workaround
 
-Declare the control like the one in the `Control` leg: a top-level, unsealed class in a namespace whose first part isn't exactly `Maui` or `Markup` (`MauiApp1` is fine), with settable, public alignment properties and a name no other text control of the app has.
+Declare the control like the one in the `Control` leg: a top-level, unsealed class in a namespace whose first part isn't exactly `Maui` or `Markup` (`MauiApp1` is fine), with settable, public alignment properties and a name no other text control has, MAUI's own (`Label`, `Entry`, ...) included.
 
 ## Versions
 
