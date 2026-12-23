@@ -1,0 +1,12 @@
+<Project>
+  <PropertyGroup>
+    <TargetFramework>net11.0</TargetFramework>
+    <Nullable>enable</Nullable>
+    <MarkupVersion Condition="'$(MarkupVersion)' == ''">9.0.0</MarkupVersion>
+    <MauiVersion Condition="'$(MauiVersion)' == ''">11.0.0</MauiVersion>
+  </PropertyGroup>
+  <ItemGroup>
+    <PackageReference Include="CommunityToolkit.Maui.Markup" Version="[$(MarkupVersion)]" />
+    <PackageReference Include="Microsoft.Maui.Controls" Version="[$(MauiVersion)]" />
+  </ItemGroup>
+</Project>
