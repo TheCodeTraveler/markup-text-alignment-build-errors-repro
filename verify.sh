@@ -51,5 +51,6 @@ check PrivateNested          "generated:CS0234" "$@"
 check NestedInGeneric        "generated:CS0234" "$@"
 check AlignmentGettersOnly   "generated:CS0200 generated:CS1061" "$@"
 check GenericConstraint      "generated:CS0305 generated:CS0314" "$@"
+check GenericCall            "code:CS0311" "$@"
 
 exit $result
