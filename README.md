@@ -2,6 +2,8 @@
 
 CommunityToolkit.Maui.Markup 9.0.0 generates `TextCenter()`, `TextStart()` and other methods for each app class that implements `ITextAlignment` itself. For several ordinary kinds of controls, such as a `sealed` one, that code doesn't compile, so the app's build fails in a file the developer didn't write.
 
+Reported as [CommunityToolkit/Maui.Markup#590](https://github.com/CommunityToolkit/Maui.Markup/issues/590).
+
 ## Repro
 
 ```
