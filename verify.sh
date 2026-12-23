@@ -19,6 +19,8 @@ check() {
 	actual=$(printf '%s\n' "$log" | sed -nE \
 		-e 's/.*TextAlignmentExtensionsGenerator[\\/].*\.g\.cs\([0-9,]+\): error ([A-Z]+[0-9]+).*/generated:\1/p' \
 		-e 't' \
+		-e "s/.*\.cs\([0-9,]+\): error (CS1061): '([A-Za-z0-9_]+)'.*/code:\1:\2/p" \
+		-e 't' \
 		-e 's/.*\.cs\([0-9,]+\): error ([A-Z]+[0-9]+).*/code:\1/p' \
 		-e 't' \
 		-e 's/.*warning (CS8785).*/warning:\1/p' \
@@ -39,12 +41,13 @@ check() {
 
 check Control                "" "$@"
 check Sealed                 "generated:CS0701" "$@"
-check SameName               "code:CS1061 warning:CS8785" "$@"
+check SameName               "code:CS1061:Badge code:CS1061:Label warning:CS8785" "$@"
 check NoNamespace            "generated:CS0246 generated:CS0501 generated:CS0548 generated:CS1106" "$@"
 check MauiNamespace          "generated:CS0234" "$@"
 check PublicNestedInPublic   "generated:CS0234" "$@"
 check PublicNestedInInternal "generated:CS0234" "$@"
 check PrivateNested          "generated:CS0234" "$@"
 check NestedInGeneric        "generated:CS0234" "$@"
+check AlignmentGettersOnly   "generated:CS0200 generated:CS1061" "$@"
 
 exit $result

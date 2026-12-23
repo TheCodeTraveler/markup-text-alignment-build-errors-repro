@@ -14,19 +14,20 @@ Needs the .NET SDK in `global.json` and bash. No MAUI workload: each leg is a pl
 |---|---|---|---|
 | `Control` | `public`, not sealed, top-level | none (builds) | - |
 | `Sealed` | `sealed` | CS0701 | No (CS0701) |
-| `SameName` | two controls named `Badge` in different namespaces | CS8785 warning, then CS1061 on every `TextCenter()`, also on MAUI's `Label` | No (`Label` works again, the two controls don't) |
+| `SameName` | two controls named `Badge` in different namespaces (two pages that each nest a `Badge` fail too) | CS8785 warning, then CS1061 on every `TextCenter()`, also on MAUI's `Label` | No (`Label` works again, the two controls don't) |
 | `NoNamespace` | no namespace | CS0246, CS0501, CS0548, CS1106 | Yes |
 | `MauiNamespace` | namespace `Maui.Demo` | CS0234 | Yes |
-| `PublicNestedInPublic` | `public`, nested in a `public` class | CS0234 | Yes |
+| `PublicNestedInPublic` | `public`, nested in a `public` class (`internal` fails too) | CS0234 | Yes |
 | `PublicNestedInInternal` | `public`, nested in an `internal` class | CS0234 | No (CS0703) |
-| `PrivateNested` | `private`, nested in a page | CS0234 | No (CS0122) |
+| `PrivateNested` | `private`, nested in a page (`protected` fails too) | CS0234 | No (CS0122) |
 | `NestedInGeneric` | nested in a generic class | CS0234 | No (CS0305) |
+| `AlignmentGettersOnly` | one control with read-only alignment properties, one that implements them explicitly | CS0200, CS1061 | No (CS0200, CS1061) |
 
 The "fixed" column comes from running the same legs on a local package built from the PR at commit `b5a4d0c`. `main` at `52bdd84` gives the same errors as 9.0.0.
 
 ## Workaround
 
-Declare the control like the one in the `Control` leg: a top-level, unsealed class in a namespace that doesn't start with `Maui`, with a name no other text control of the app has.
+Declare the control like the one in the `Control` leg: a top-level, unsealed class in a namespace whose first part isn't exactly `Maui` or `Markup` (`MauiApp1` is fine), with settable, public alignment properties and a name no other text control of the app has.
 
 ## Versions
 

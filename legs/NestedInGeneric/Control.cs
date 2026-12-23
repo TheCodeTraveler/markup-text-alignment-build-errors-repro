@@ -11,6 +11,4 @@ public class Card<TItem> : ContentView
 		public TextAlignment HorizontalTextAlignment { get; set; }
 		public TextAlignment VerticalTextAlignment { get; set; }
 	}
-
-	public static void Create() => new Badge().TextCenter();
 }
