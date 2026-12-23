@@ -30,7 +30,7 @@ The "fixed" column comes from running the same legs on a local package built fro
 
 ## Workaround
 
-Declare the control like the one in the `Control` leg: a top-level, unsealed class in a namespace whose first part isn't exactly `Maui` or `Markup` (`MauiApp1` is fine), with settable, public alignment properties and a name no other text control has, MAUI's own (`Label`, `Entry`, ...) included, and, if it is generic, without such a constraint.
+Declare the control like the one in the `Control` leg: a top-level, unsealed class in a namespace whose first part isn't exactly `Maui` or `Markup` (`MauiApp1` is fine), with settable, public alignment properties and a name no other text control has, MAUI's own (`Label`, `Entry`, ...) included. If it's generic, leave out constraints that have type arguments, such as `INumber<T>`.
 
 ## Versions
 
